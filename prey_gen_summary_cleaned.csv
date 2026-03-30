@@ -1,0 +1,610 @@
+,prey_genus_sp,prey_env_isolated,prey_env_broadest,prey_env_broad,reference,count
+67,Bodo sp,unknown,unspecified,unspecified,Adl 1998,1
+105,Chlamydomonas reinhardtii,unknown,unspecified,unspecified,Adl 1998,1
+154,Colpoda steinii,unknown,unspecified,unspecified,Adl 1998,1
+383,Paracoccidioides brasiliensis,animal tissue,other,animal tissue,Albuquerque et al. 2019,1
+384,Paracoccidioides lutzii,clinical isolate,other,clinical isolate,Albuquerque et al. 2019,1
+484,Saccharomyces cerevisiae,commercial,commercial,commercial,Allen and Dawidowicz 1990,1
+39,Aspromonas sp,rhizosphere,soil,soil,Amacker et al. 2022,1
+48,Bacillus sp,rhizosphere,soil,soil,Amacker et al. 2022,1
+78,Brevundimonas sp,rhizosphere,soil,soil,Amacker et al. 2022,1
+98,Chitinophaga sp,rhizosphere,soil,soil,Amacker et al. 2022,1
+133,Ciceribacter sp,rhizosphere,soil,soil,Amacker et al. 2022,1
+194,Dyadobacter sp,rhizosphere,soil,soil,Amacker et al. 2022,1
+222,Escherichia coli,rhizosphere,soil,soil,Amacker et al. 2022,1
+245,Falsibacillus sp,rhizosphere,soil,soil,Amacker et al. 2022,1
+246,Fictibacillus sp,rhizosphere,soil,soil,Amacker et al. 2022,1
+247,Flavihumibacter sp,rhizosphere,soil,soil,Amacker et al. 2022,1
+307,Luteimonas sp,rhizosphere,soil,soil,Amacker et al. 2022,1
+309,Lysobacter sp,rhizosphere,soil,soil,Amacker et al. 2022,1
+318,Micrococcineae sp,rhizosphere,soil,soil,Amacker et al. 2022,1
+458,Pseudoxanthomonas sp,rhizosphere,soil,soil,Amacker et al. 2022,1
+460,Rehaibacterium sp,rhizosphere,soil,soil,Amacker et al. 2022,1
+512,Solibacillus sp,rhizosphere,soil,soil,Amacker et al. 2022,1
+517,Sphingobium sp,rhizosphere,soil,soil,Amacker et al. 2022,1
+520,Sphingopyxis sp,rhizosphere,soil,soil,Amacker et al. 2022,1
+566,Thermomonas sp,rhizosphere,soil,soil,Amacker et al. 2022,1
+599,Xylella sp,rhizosphere,soil,soil,Amacker et al. 2022,1
+63,Berkeleyomyces basicola,unknown,unspecified,unspecified,Anderson and Patrick 1979,1
+144,Cochliobolus sativus,unknown,unspecified,unspecified,Anderson and Patrick 1979,1
+425,Pseudomonas cepacia,soil,soil,soil,Anderson et al 1978,1
+291,Klebsiella pneumoniae,commercial,commercial,commercial,Benghezal et al. 2005,1
+203,Escherichia coli,commercial,commercial,commercial,Berlinches de Gea et al. 2024,1
+219,Escherichia coli,commercial,commercial,commercial,Berlinches de Gea et al. 2024,1
+408,Plasmodiophora brassicae,clubroots of Brassica oleracea,soil,soil,Berlinches de Gea et al. 2024,1
+81,Caenorhabditis elegans,commercial,commercial,commercial,Bjornlund and Ronn 2008,1
+204,Escherichia coli,commercial,commercial,commercial,Bjornlund and Ronn 2008,1
+280,Klebsiella aerogenes,commercial,commercial,commercial,Bjornlund and Ronn 2008,1
+448,Pseudomonas putida,soil,soil,soil,Boenigk et al 2002,1
+449,Pseudomonas putida,soil,soil,soil,Boenigk et al 2005,1
+386,Paracoccus denitrificans,soil,soil,soil,Bonkowski and Brandt 2002,1
+485,Saccharomyces cerevisiae,commercial,commercial,commercial,Bowers and Olszewski 1983,1
+518,Sphingomonas paucimobilis,soil,soil,soil,Bryant et al. 1981,1
+168,Cryptococcus neoformans,human,other,animal tissue,Bunting et al. 1979,1
+337,Mougeotia sp,commercial,commercial,commercial,Busch and Hess 2017,1
+603,Zygnema pseudogedeanum,commercial,commercial,commercial,Busch and Hess 2017,1
+503,Serratia marcescens,commercial,commercial,commercial,Cairns et al 2016,1
+305,Leptolyngbya foveolarum,commercial,commercial,commercial,Cann 1986,1
+363,Oedogonium foveolatum,commercial,commercial,commercial,Cann 1986,1
+522,Spirogyra grevilleana,commercial,commercial,commercial,Cann 1986,1
+525,Spirogyra varians,commercial,commercial,commercial,Cann 1986,1
+602,Zygnema cylindricum,commercial,commercial,commercial,Cann 1986,1
+142,Cobetia marina,unknown,unspecified,unspecified,Caron 1987,1
+17,Alcaligenes alcalofoetidus,commercial,commercial,commercial,Castellani 1955,1
+164,Cryptococcus neoformans,commercial,commercial,commercial,Castellani 1955,1
+420,Proteus sp,commercial,commercial,commercial,Castellani 1955,1
+257,Gaeumannomyces franyerlis,unknown,unspecified,unspecified,Chakraborty and Pussard 1985,1
+403,Phytophthora cinnamomi,unknown,unspecified,unspecified,Chakraborty and Pussard 1985,1
+303,Klebsiella sp,unknown,unspecified,unspecified,Chakraborty et al 1985,1
+470,Rhizopogon luteolus,unknown,unspecified,unspecified,Chakraborty et al 1985,1
+143,Cochliobolus sativus,commercial,commercial,commercial,Chakraborty et al. 1982,1
+258,Gaeumannomyces graminis,commercial,commercial,commercial,Chakraborty et al. 1982,1
+402,Phytophthora cinnamomi,commercial,commercial,commercial,Chakraborty et al. 1982,1
+249,Flectobacillus sp,freshwater,other,freshwater,Corno and Jürgens 2006,1
+465,Rhizobium meliloti,unknown,unspecified,unspecified,Danso and Alexander 1975,1
+33,Arthrobacter sp,commercial,commercial,commercial,Darbyshire et al. 1994,1
+201,Enterococcus mundtii,soil,soil,soil,Das et al. 2023,1
+223,Escherichia coli,soil,soil,soil,Das et al. 2023,1
+508,Serratia marcescens,soil,soil,soil,Das et al. 2023,1
+165,Cryptococcus neoformans,commercial,commercial,commercial,Derengowski et al 2013,1
+205,Escherichia coli,commercial,commercial,commercial,DiSalvo et al. 2014,1
+480,Rotylenchus sp,soil,soil,soil,Doncaster and Hooper 1961,1
+574,Tylenchorhynchus sp,soil,soil,soil,Doncaster and Hooper 1961,1
+95,Characium sp,unknown,unspecified,unspecified,Dumack et al 2016,1
+356,Nitzschia acicularis,unknown,unspecified,unspecified,Dumack et al 2016,1
+357,Nitzschia amphibia,unknown,unspecified,unspecified,Dumack et al 2016,1
+358,Nitzschia communis,unknown,unspecified,unspecified,Dumack et al 2016,1
+491,Saccharomyces cerevisiae,unknown,unspecified,unspecified,Dumack et al 2016,1
+554,Stephanocyclus meneghinianus,unknown,unspecified,unspecified,Dumack et al 2016,1
+555,Stephanodiscus binderanus,unknown,unspecified,unspecified,Dumack et al 2016,1
+90,Candida rancensis,commercial,commercial,commercial,Dumack et al. 2016,1
+114,Chlorella sp,commercial,commercial,commercial,Dumack et al. 2016,1
+119,Chlorella vulgaris,commercial,commercial,commercial,Dumack et al. 2016,1
+235,Euglena mutabilis,commercial,commercial,commercial,Dumack et al. 2016,1
+251,Fusarium culmorum,commercial,commercial,commercial,Dumack et al. 2016,1
+254,Fusarium sp,commercial,commercial,commercial,Dumack et al. 2016,1
+262,Gloeochrysis apyrenigera,commercial,commercial,commercial,Dumack et al. 2016,1
+317,Metschnikowia reukaufii,commercial,commercial,commercial,Dumack et al. 2016,1
+343,Mucor sp,commercial,commercial,commercial,Dumack et al. 2016,1
+354,Neochlorosarcina sp,commercial,commercial,commercial,Dumack et al. 2016,1
+379,Papiliotrema laurentii,commercial,commercial,commercial,Dumack et al. 2016,1
+471,Rhizopus sp,commercial,commercial,commercial,Dumack et al. 2016,1
+486,Saccharomyces cerevisiae,commercial,commercial,commercial,Dumack et al. 2016,1
+502,Scotinosphaera sp,commercial,commercial,commercial,Dumack et al. 2016,1
+528,Sporobolomyces roseus,commercial,commercial,commercial,Dumack et al. 2016,1
+529,Sporobolomyces ruberrimus,commercial,commercial,commercial,Dumack et al. 2016,1
+557,Stichococcus bacillaris,commercial,commercial,commercial,Dumack et al. 2016,1
+586,Vishniacozyma victoriae,commercial,commercial,commercial,Dumack et al. 2016,1
+96,Characium sp,unknown,unspecified,unspecified,Dumack et al. 2017,1
+115,Chlorella sp,unknown,unspecified,unspecified,Dumack et al. 2017,1
+381,Papiliotrema laurentii,unknown,unspecified,unspecified,Dumack et al. 2017,1
+492,Saccharomyces cerevisiae,unknown,unspecified,unspecified,Dumack et al. 2017,1
+530,Sporobolomyces ruberrimus,unknown,unspecified,unspecified,Dumack et al. 2017,1
+120,Chlorella vulgaris,commercial,commercial,commercial,Dumack et al. 2018,1
+351,Navicula sp,commercial,commercial,commercial,Dumack et al. 2018,1
+487,Saccharomyces cerevisiae,commercial,commercial,commercial,Dumack et al. 2018,1
+447,Pseudomonas putida,freshwater river sediment,other,freshwater,Eisenmann et al 1998,1
+427,Pseudomonas chlororaphis,soil,soil,soil,Ekelund 1996,1
+225,Escherichia coli,unknown,unspecified,unspecified,Erktan et al. 2020,1
+444,Pseudomonas fluorescens,unknown,unspecified,unspecified,Erktan et al. 2020,1
+175,Curvularia sp,soil,soil,soil,Esser et al 1975,1
+255,Fusarium sp,soil,soil,soil,Esser et al 1975,1
+469,Rhizophidium sp,soil,soil,soil,Esser et al 1975,1
+253,Fusarium solani,commercial,commercial,commercial,Estermann et al. 2023,1
+256,Fusarium sporotrichioides,commercial,commercial,commercial,Estermann et al. 2023,1
+260,Gliomastix murorum,commercial,commercial,commercial,Estermann et al. 2023,1
+310,Marquandomyces marquandii,commercial,commercial,commercial,Estermann et al. 2023,1
+336,Mortierella sp,commercial,commercial,commercial,Estermann et al. 2023,1
+380,Papiliotrema laurentii,commercial,commercial,commercial,Estermann et al. 2023,1
+459,Purpureocillium lilacinum,commercial,commercial,commercial,Estermann et al. 2023,1
+472,Rhizopus sp,commercial,commercial,commercial,Estermann et al. 2023,1
+488,Saccharomyces cerevisiae,commercial,commercial,commercial,Estermann et al. 2023,1
+513,Solicoccozyma aeria,commercial,commercial,commercial,Estermann et al. 2023,1
+575,Umbelopsis isabellina,commercial,commercial,commercial,Estermann et al. 2023,1
+150,Colpoda aspera,unknown,unspecified,unspecified,Foissner and Foissner 1984,1
+151,Colpoda cucullus,unknown,unspecified,unspecified,Foissner and Foissner 1984,1
+152,Colpoda fastigata,unknown,unspecified,unspecified,Foissner and Foissner 1984,1
+153,Colpoda inflata,unknown,unspecified,unspecified,Foissner and Foissner 1984,1
+155,Colpoda steinii,unknown,unspecified,unspecified,Foissner and Foissner 1984,1
+166,Cryptococcus neoformans,commercial,commercial,commercial,Frager et al 2010,1
+421,Pseudomonas aeruginosa,commercial,commercial,commercial,Friman et al 2013,1
+206,Escherichia coli,commercial,commercial,commercial,Fu et al 2003,1
+281,Klebsiella aerogenes,commercial,commercial,commercial,Fu et al 2003,1
+446,Pseudomonas putida,commercial,commercial,commercial,Fu et al 2003,1
+184,Cytophaga sp,sewage plant,other,sewage,Güde 1979,1
+4,Acrobeloides buetschlii,unknown,unspecified,unspecified,Geisen et al. 2015,1
+5,Acrobeloides camberenensis,unknown,unspecified,unspecified,Geisen et al. 2015,1
+461,Rhabditis belari,unknown,unspecified,unspecified,Geisen et al. 2015,1
+462,Rhabditis dolichura,unknown,unspecified,unspecified,Geisen et al. 2015,1
+463,Rhabditis terricola,unknown,unspecified,unspecified,Geisen et al. 2015,1
+157,Coprinopsis cinerea,unknown,unspecified,unspecified,Geisen et al. 2016,1
+252,Fusarium culmorum,unknown,unspecified,unspecified,Geisen et al. 2016,1
+382,Papiliotrema laurentii,unknown,unspecified,unspecified,Geisen et al. 2016,1
+493,Saccharomyces cerevisiae,unknown,unspecified,unspecified,Geisen et al. 2016,1
+108,Chlorella capsulata,commercial,commercial,commercial,Goldman and Caron 1985,1
+116,Chlorella stigmataphora,commercial,commercial,commercial,Goldman and Caron 1985,1
+192,Dunaliella tertiolecta,commercial,commercial,commercial,Goldman and Caron 1985,1
+277,Isochrysis galbana,commercial,commercial,commercial,Goldman and Caron 1985,1
+401,Phaeodactylum tricornutum,commercial,commercial,commercial,Goldman and Caron 1985,1
+414,Porphyridium sp,commercial,commercial,commercial,Goldman and Caron 1985,1
+563,Tetradesmus dimorphus,freshwater,other,freshwater,Gong et al 2015,1
+12,Agrobacterium tumefaciens,commercial,commercial,commercial,Gurijala and Alexander 1990,1
+50,Bacillus subtilis,commercial,commercial,commercial,Gurijala and Alexander 1990,1
+75,Bradyrhizobium japonicum,commercial,commercial,commercial,Gurijala and Alexander 1990,1
+197,Enterococcus faecalis,commercial,commercial,commercial,Gurijala and Alexander 1990,1
+207,Escherichia coli,commercial,commercial,commercial,Gurijala and Alexander 1990,1
+248,Flavobacterium sp,commercial,commercial,commercial,Gurijala and Alexander 1990,1
+292,Klebsiella pneumoniae,commercial,commercial,commercial,Gurijala and Alexander 1990,1
+319,Micrococcus flavus,commercial,commercial,commercial,Gurijala and Alexander 1990,1
+428,Pseudomonas fluorescens,commercial,commercial,commercial,Gurijala and Alexander 1990,1
+450,Pseudomonas sp,commercial,commercial,commercial,Gurijala and Alexander 1990,1
+464,Rhizobium meliloti,commercial,commercial,commercial,Gurijala and Alexander 1990,1
+293,Klebsiella pneumoniae,commercial,commercial,commercial,Habte and Alexander 1977,1
+466,Rhizobium sp,commercial,commercial,commercial,Habte and Alexander 1977,1
+596,Xanthomonas campestris,commercial,commercial,commercial,Habte and Alexander 1977,1
+208,Escherichia coli,commercial,commercial,commercial,Habte and Alexander 1978,1
+294,Klebsiella pneumoniae,commercial,commercial,commercial,Habte and Alexander 1978,1
+301,Klebsiella pneumoniae,unknown,unspecified,unspecified,Habte and Alexander 1978,1
+467,Rhizobium sp,commercial,commercial,commercial,Habte and Alexander 1978,1
+468,Rhizobium sp,unknown,unspecified,unspecified,Habte and Alexander 1978,1
+187,Delftia acidovorans,freshwater,other,freshwater,Hahn and Hölfe 1998,1
+585,Vibrio sp,freshwater,other,freshwater,Hahn and Hölfe 1998,1
+290,Klebsiella aerogenes,unknown,unspecified,unspecified,Hairston et al. 1968,1
+388,Paramecium aurelia,unknown,unspecified,unspecified,Hairston et al. 1968,1
+389,Paramecium caudatum,unknown,unspecified,unspecified,Hairston et al. 1968,1
+349,Navicula arenaria,mixed saltwater and freshwater,other,brackish water,Hamels et al 2004,1
+350,Navicula phyllepta,mixed saltwater and freshwater,other,brackish water,Hamels et al 2004,1
+209,Escherichia coli,commercial,commercial,commercial,Hao et al 2016,1
+422,Pseudomonas aeruginosa,commercial,commercial,commercial,Hao et al 2016,1
+7,Actinotaenium silvae-nigrae,commercial,commercial,commercial,Hess 2017,1
+102,Chlamydomonas multitaeniata,commercial,commercial,commercial,Hess 2017,1
+107,Chlamydomonas stagnophila,commercial,commercial,commercial,Hess 2017,1
+136,Closterium cornu,commercial,commercial,commercial,Hess 2017,1
+140,Closterium pseudolunula,commercial,commercial,commercial,Hess 2017,1
+160,Cosmarium sp,commercial,commercial,commercial,Hess 2017,1
+162,Cosmarium tinctum,commercial,commercial,commercial,Hess 2017,1
+178,Cylindrocystis brebissonii,commercial,commercial,commercial,Hess 2017,1
+180,Cylindrocystis cushleckae,commercial,commercial,commercial,Hess 2017,1
+182,Cylindrocystis sp,commercial,commercial,commercial,Hess 2017,1
+227,Eudorina cylindrica,commercial,commercial,commercial,Hess 2017,1
+229,Eudorina elegans,commercial,commercial,commercial,Hess 2017,1
+233,Euglena deses,commercial,commercial,commercial,Hess 2017,1
+236,Euglena mutabilis,commercial,commercial,commercial,Hess 2017,1
+238,Euglena pseudostellata,commercial,commercial,commercial,Hess 2017,1
+239,Euglena schmitzii,commercial,commercial,commercial,Hess 2017,1
+240,Euglena sp,commercial,commercial,commercial,Hess 2017,1
+241,Euglena splendens,commercial,commercial,commercial,Hess 2017,1
+242,Euglena stellata,commercial,commercial,commercial,Hess 2017,1
+243,Euglena viridis,commercial,commercial,commercial,Hess 2017,1
+265,Gonium pectorale,commercial,commercial,commercial,Hess 2017,1
+331,Monomorphina pyrum,commercial,commercial,commercial,Hess 2017,1
+361,Oedogonium cardiacum,commercial,commercial,commercial,Hess 2017,1
+364,Oedogonium stellatum,commercial,commercial,commercial,Hess 2017,1
+371,Pandorina charkoviensis,commercial,commercial,commercial,Hess 2017,1
+373,Pandorina morum,commercial,commercial,commercial,Hess 2017,1
+377,Pandorina sp,commercial,commercial,commercial,Hess 2017,1
+396,Penium exiguum,commercial,commercial,commercial,Hess 2017,1
+400,Phacus sp,commercial,commercial,commercial,Hess 2017,1
+406,Planotaenium ohtanii,commercial,commercial,commercial,Hess 2017,1
+410,Pleodorina illinoisensis,commercial,commercial,commercial,Hess 2017,1
+412,Pleodorina indica,commercial,commercial,commercial,Hess 2017,1
+481,Roya obtusa,commercial,commercial,commercial,Hess 2017,1
+540,Staurastrum arctiscon,commercial,commercial,commercial,Hess 2017,1
+542,Staurastrum brachiatum,commercial,commercial,commercial,Hess 2017,1
+543,Staurastrum hirsutum,commercial,commercial,commercial,Hess 2017,1
+544,Staurastrum orbiculare,commercial,commercial,commercial,Hess 2017,1
+546,Staurastrum spongiosum,commercial,commercial,commercial,Hess 2017,1
+547,Staurodesmus convergens,commercial,commercial,commercial,Hess 2017,1
+548,Staurodesmus mamillatus,commercial,commercial,commercial,Hess 2017,1
+550,Staurodesmus octocornis,commercial,commercial,commercial,Hess 2017,1
+569,Trachelomonas armata,commercial,commercial,commercial,Hess 2017,1
+570,Trachelomonas sp,commercial,commercial,commercial,Hess 2017,1
+587,Volvox aureus,commercial,commercial,commercial,Hess 2017,1
+591,Volvox carteri,commercial,commercial,commercial,Hess 2017,1
+600,Yamagishiella unicocca,commercial,commercial,commercial,Hess 2017,1
+228,Eudorina cylindrica,commercial,commercial,commercial,Hess and Melkonian 2013,1
+230,Eudorina elegans,commercial,commercial,commercial,Hess and Melkonian 2013,1
+338,Mougeotia sp,commercial,commercial,commercial,Hess and Melkonian 2013,1
+362,Oedogonium cardiacum,commercial,commercial,commercial,Hess and Melkonian 2013,1
+365,Oedogonium stellatum,commercial,commercial,commercial,Hess and Melkonian 2013,1
+372,Pandorina charkoviensis,commercial,commercial,commercial,Hess and Melkonian 2013,1
+374,Pandorina morum,commercial,commercial,commercial,Hess and Melkonian 2013,1
+378,Pandorina sp,commercial,commercial,commercial,Hess and Melkonian 2013,1
+391,Paulschulzia pseudovolvox,commercial,commercial,commercial,Hess and Melkonian 2013,1
+392,Paulschulzia tenera,commercial,commercial,commercial,Hess and Melkonian 2013,1
+411,Pleodorina illinoisensis,commercial,commercial,commercial,Hess and Melkonian 2013,1
+523,Spirogyra sp,commercial,commercial,commercial,Hess and Melkonian 2013,1
+588,Volvox aureus,commercial,commercial,commercial,Hess and Melkonian 2013,1
+592,Volvox globator,commercial,commercial,commercial,Hess and Melkonian 2013,1
+593,Volvox sp,commercial,commercial,commercial,Hess and Melkonian 2013,1
+604,Zygnema pseudogedeanum,commercial,commercial,commercial,Hess and Melkonian 2013,1
+606,Zygnema sp,commercial,commercial,commercial,Hess and Melkonian 2013,1
+137,Closterium cornu,commercial,commercial,commercial,Hess et al. 2012,1
+366,Oedogonium stellatum,commercial,commercial,commercial,Hess et al. 2012,1
+605,Zygnema pseudogedeanum,commercial,commercial,commercial,Hess et al. 2012,1
+35,Aspergillus fumigatus,commercial,commercial,commercial,Hillman et al 2015,1
+42,Bacillus cereus,commercial,commercial,commercial,Hiltunen and Laakso 2013,1
+359,Novosphingobium capsulatum,commercial,commercial,commercial,Hiltunen and Laakso 2013,1
+504,Serratia marcescens,commercial,commercial,commercial,Hiltunen and Laakso 2013,1
+24,Aphelenchoides besseyi,soil,soil,soil,Homma and Kegasawa 1984,1
+269,Helicotylenchus dihystera,soil,soil,soil,Homma and Kegasawa 1984,1
+300,Klebsiella pneumoniae,built environment,other,built environment,Huws et al 2005,1
+440,Pseudomonas fluorescens,built environment,other,built environment,Huws et al 2005,1
+539,Staphylococcus epidermidis,built environment,other,built environment,Huws et al 2005,1
+43,Bacillus cereus,commercial,commercial,commercial,Huws et al 2008,1
+198,Enterococcus faecalis,commercial,commercial,commercial,Huws et al 2008,1
+210,Escherichia coli,commercial,commercial,commercial,Huws et al 2008,1
+495,Salmonella enterica,commercial,commercial,commercial,Huws et al 2008,1
+429,Pseudomonas fluorescens,commercial,commercial,commercial,Jousset et al. 2006,1
+196,Enterobacter cloacae,soil,soil,soil,Kuikman et al 1990,1
+442,Pseudomonas fluorescens,soil,soil,soil,Kuikman et al 1990,1
+51,Bacillus subtilis,commercial,commercial,commercial,Lamrabet et al. 2020,1
+295,Klebsiella pneumoniae,commercial,commercial,commercial,Lamrabet et al. 2020,1
+321,Micrococcus luteus,commercial,commercial,commercial,Lamrabet et al. 2020,1
+345,Mycobacterium marinum,commercial,commercial,commercial,Lamrabet et al. 2020,1
+34,Askenasia sp,puddle,other,freshwater,Lawler 1993,1
+97,Chilomonas sp,commercial,commercial,commercial,Lawler 1993,1
+156,Colpodium sp,commercial,commercial,commercial,Lawler 1993,1
+576,Uronema sp,puddle,other,freshwater,Lawler 1993,1
+443,Pseudomonas fluorescens,soil,soil,soil,Lawrence and Snyder 2011,1
+583,Vibrio natriegens,commercial,commercial,commercial,Lawrence and Snyder 2011,1
+474,Rhodococcus fascians,soil,soil,soil,Lekfeldt and Rønn 2008,1
+521,Sphingopyxis witflariensis,soil,soil,soil,Lekfeldt and Rønn 2008,1
+526,Spirogyra weberi,freshwater,other,freshwater,Lloyd 1926,1
+598,Xanthomonas oryzae,commercial,commercial,commercial,Long et al 2018,1
+45,Bacillus mycoides,soil,soil,soil,Mawarda et al. 2022,1
+211,Escherichia coli,commercial,commercial,commercial,Micciulla et al 2025,1
+562,Streptomyces coelicolor,commercial,commercial,commercial,Micciulla et al 2025,1
+109,Chlorella neustonica,freshwater,other,freshwater,Mischke 1994,1
+456,Pseudomonas sp,commercial,commercial,commercial,Mischke 1994,1
+3,Acinetobacter sp,freshwater,other,freshwater,Mitchell et al 1988,1
+185,Cytophaga sp,freshwater,other,freshwater,Mitchell et al 1988,1
+250,Flexibacter sp,freshwater,other,freshwater,Mitchell et al 1988,1
+335,Moraxella sp,freshwater,other,freshwater,Mitchell et al 1988,1
+454,Pseudomonas sp,freshwater,other,freshwater,Mitchell et al 1988,1
+6,Actinotaenium phymatosporum,commercial,commercial,commercial,Moye and Hess 2024,1
+8,Actinotaenium silvae-nigrae,commercial,commercial,commercial,Moye and Hess 2024,1
+20,Anabaena sp,commercial,commercial,commercial,Moye and Hess 2024,1
+103,Chlamydomonas reinhardtii,commercial,commercial,commercial,Moye and Hess 2024,1
+132,Chroomonas sp,commercial,commercial,commercial,Moye and Hess 2024,1
+138,Closterium cornu,commercial,commercial,commercial,Moye and Hess 2024,1
+139,Closterium limneticum,commercial,commercial,commercial,Moye and Hess 2024,1
+161,Cosmarium sp,commercial,commercial,commercial,Moye and Hess 2024,1
+163,Cosmarium tinctum,commercial,commercial,commercial,Moye and Hess 2024,1
+171,Cryptococcus sp,commercial,commercial,commercial,Moye and Hess 2024,1
+177,Cyclindrocystis brebissonii,commercial,commercial,commercial,Moye and Hess 2024,1
+179,Cylindrocystis brebissonii,commercial,commercial,commercial,Moye and Hess 2024,1
+181,Cylindrocystis cushleckae,commercial,commercial,commercial,Moye and Hess 2024,1
+183,Cylindrocystis sp,commercial,commercial,commercial,Moye and Hess 2024,1
+231,Eudorina elegans,commercial,commercial,commercial,Moye and Hess 2024,1
+234,Euglena deses,commercial,commercial,commercial,Moye and Hess 2024,1
+237,Euglena mutabilis,commercial,commercial,commercial,Moye and Hess 2024,1
+339,Mougeotia sp,commercial,commercial,commercial,Moye and Hess 2024,1
+355,Netrium sp,commercial,commercial,commercial,Moye and Hess 2024,1
+367,Oedogonium stellatum,commercial,commercial,commercial,Moye and Hess 2024,1
+368,Oscillatoria amoena,commercial,commercial,commercial,Moye and Hess 2024,1
+375,Pandorina morum,commercial,commercial,commercial,Moye and Hess 2024,1
+397,Penium exiguum,commercial,commercial,commercial,Moye and Hess 2024,1
+398,Penium margaritaceum,commercial,commercial,commercial,Moye and Hess 2024,1
+399,Phacus pseudonordstedtii,commercial,commercial,commercial,Moye and Hess 2024,1
+405,Planotaenium interruptum,commercial,commercial,commercial,Moye and Hess 2024,1
+407,Planotaenium ohtanii,commercial,commercial,commercial,Moye and Hess 2024,1
+482,Roya obtusa,commercial,commercial,commercial,Moye and Hess 2024,1
+489,Saccharomyces cerevisiae,commercial,commercial,commercial,Moye and Hess 2024,1
+514,Solicoccozyma aeria,commercial,commercial,commercial,Moye and Hess 2024,1
+515,Solicoccozyma terrea,commercial,commercial,commercial,Moye and Hess 2024,1
+524,Spirogyra sp,commercial,commercial,commercial,Moye and Hess 2024,1
+541,Staurastrum arctiscon,commercial,commercial,commercial,Moye and Hess 2024,1
+545,Staurastrum orbiculare,commercial,commercial,commercial,Moye and Hess 2024,1
+549,Staurodesmus mamillatus,commercial,commercial,commercial,Moye and Hess 2024,1
+551,Staurodesmus octocornis,commercial,commercial,commercial,Moye and Hess 2024,1
+589,Volvox aureus,commercial,commercial,commercial,Moye and Hess 2024,1
+594,Volvox tertius,commercial,commercial,commercial,Moye and Hess 2024,1
+607,Zygnema sp,commercial,commercial,commercial,Moye and Hess 2024,1
+9,Actinotaenium silvae-nigrae,commercial,commercial,commercial,Moye et al 2022,1
+340,Mougeotia sp,commercial,commercial,commercial,Moye et al 2022,1
+224,Escherichia coli,soil,soil,soil,Murase and Frenzel 2008,1
+312,Methylobacter luteus,soil,soil,soil,Murase and Frenzel 2008,1
+313,Methylobacterium album,soil,soil,soil,Murase and Frenzel 2008,1
+314,Methylocystis sp,soil,soil,soil,Murase and Frenzel 2008,1
+315,Methylosinus sporium,soil,soil,soil,Murase and Frenzel 2008,1
+316,Methylosinus trichosporium,soil,soil,soil,Murase and Frenzel 2008,1
+52,Bacillus subtilis,commercial,commercial,commercial,Nasser et al. 2013,1
+296,Klebsiella pneumoniae,commercial,commercial,commercial,Nasser et al. 2013,1
+423,Pseudomonas aeruginosa,commercial,commercial,commercial,Nasser et al. 2013,1
+533,Staphylococcus aureus,commercial,commercial,commercial,Nasser et al. 2013,1
+82,Caenorhabditis elegans,commercial,commercial,commercial,Neidig et al. 2010,1
+169,Cryptococcus neoformans,other,unspecified,unspecified,Neilson et al 1978,1
+89,Candida parapsilosis,soil,soil,soil,Nero et al. 1964,1
+186,Debaryomyces hansenii,soil,soil,soil,Nero et al. 1964,1
+394,Penicillium echinulatum,unknown,unspecified,unspecified,Ogden and Pitta 1990,1
+558,Stilbella bulbicola,unknown,unspecified,unspecified,Ogden and Pitta 1990,1
+19,Alternaria alternata,unknown,unspecified,unspecified,Old and Darbyshire 1977,1
+40,Aureobasidium pullulans,unknown,unspecified,unspecified,Old and Darbyshire 1977,1
+64,Berkeleyomyces basicola,unknown,unspecified,unspecified,Old and Darbyshire 1977,1
+68,Boeremia exigua,unknown,unspecified,unspecified,Old and Darbyshire 1977,1
+70,Botrytis cinerea,unknown,unspecified,unspecified,Old and Darbyshire 1977,1
+71,Botrytis tulipae,unknown,unspecified,unspecified,Old and Darbyshire 1977,1
+94,Cephalotrichum stemonitis,unknown,unspecified,unspecified,Old and Darbyshire 1977,1
+134,Cladosporium sp,unknown,unspecified,unspecified,Old and Darbyshire 1977,1
+145,Cochliobolus sativus,unknown,unspecified,unspecified,Old and Darbyshire 1977,1
+174,Curvularia protuberata,unknown,unspecified,unspecified,Old and Darbyshire 1977,1
+270,Helminthosporium solani,unknown,unspecified,unspecified,Old and Darbyshire 1977,1
+395,Penicillium italicum,unknown,unspecified,unspecified,Old and Darbyshire 1977,1
+404,Phytophthora fragariae,unknown,unspecified,unspecified,Old and Darbyshire 1977,1
+473,Rhizopus stolonifer,unknown,unspecified,unspecified,Old and Darbyshire 1977,1
+494,Saccharomyces cerevisiae,unknown,unspecified,unspecified,Old and Darbyshire 1977,1
+500,Schizosaccharomyces octosporus,unknown,unspecified,unspecified,Old and Darbyshire 1977,1
+552,Stemphyllium dendriticum,unknown,unspecified,unspecified,Old and Darbyshire 1977,1
+572,Trichocladium griseum,unknown,unspecified,unspecified,Old and Darbyshire 1977,1
+1,Acanthamoeba polyphaga,commercial,commercial,commercial,Page 1977,1
+93,Cashia sp,commercial,commercial,commercial,Page 1977,1
+149,Colpoda aspera,commercial,commercial,commercial,Page 1977,1
+172,Cryptodifflugia oviformis,commercial,commercial,commercial,Page 1977,1
+173,Cryptomonas paramecium,commercial,commercial,commercial,Page 1977,1
+347,Naegleria gruberi,commercial,commercial,commercial,Page 1977,1
+478,Rosculus ithacus,commercial,commercial,commercial,Page 1977,1
+483,Saccamoeba sp,commercial,commercial,commercial,Page 1977,1
+577,Vannella platypodia,commercial,commercial,commercial,Page 1977,1
+578,Vannella sp,commercial,commercial,commercial,Page 1977,1
+579,Vexillifera bacillipedes,commercial,commercial,commercial,Page 1977,1
+580,Vexillifera sp,commercial,commercial,commercial,Page 1977,1
+430,Pseudomonas fluorescens,commercial,commercial,commercial,Pedersen et al 2008,1
+451,Pseudomonas sp,commercial,commercial,commercial,Pedersen et al 2008,1
+282,Klebsiella aerogenes,commercial,commercial,commercial,Pedersen et al 2010,1
+426,Pseudomonas chlororaphis,commercial,commercial,commercial,Pedersen et al 2010,1
+431,Pseudomonas fluorescens,commercial,commercial,commercial,Pedersen et al 2010,1
+452,Pseudomonas sp,commercial,commercial,commercial,Pedersen et al 2010,1
+147,Collodictyon triciliatum,commercial,commercial,commercial,Petchey 2000,1
+148,Colpidium striatum,commercial,commercial,commercial,Petchey 2000,1
+387,Paramecium aurelia,commercial,commercial,commercial,Petchey 2000,1
+38,Aspergillus sp,soil,soil,soil,Petz et al. 1985,1
+341,Mucor mucedo,soil,soil,soil,Petz et al. 1985,1
+344,Mucoraceae sp,soil,soil,soil,Petz et al. 1985,1
+342,Mucor mucedo,unknown,unspecified,unspecified,Petz et al. 1986,1
+104,Chlamydomonas reinhardtii,freshwater,other,freshwater,Pfister and Arndt 1998,1
+176,Cyclidium glaucoma,freshwater,other,freshwater,Pfister and Arndt 1998,1
+188,Dexiostoma campyla,freshwater,other,freshwater,Pfister and Arndt 1998,1
+221,Escherichia coli,freshwater,other,freshwater,Pfister and Arndt 1998,1
+244,Euplotes moebiusi,freshwater,other,freshwater,Pfister and Arndt 1998,1
+268,Halteria grandinella,freshwater,other,freshwater,Pfister and Arndt 1998,1
+333,Monoraphidium minutum,freshwater,other,freshwater,Pfister and Arndt 1998,1
+553,Stephanocyclus meneghinianus,freshwater,other,freshwater,Pfister and Arndt 1998,1
+212,Escherichia coli,commercial,commercial,commercial,Pickup et al 2007,1
+283,Klebsiella aerogenes,commercial,commercial,commercial,Pickup et al 2007,1
+297,Klebsiella pneumoniae,commercial,commercial,commercial,Pickup et al 2007,1
+424,Pseudomonas aeruginosa,commercial,commercial,commercial,Pickup et al 2007,1
+534,Staphylococcus aureus,commercial,commercial,commercial,Pickup et al 2007,1
+36,Aspergillus fumigatus,commercial,commercial,commercial,Radosa et al 2019,1
+83,Candida albicans,commercial,commercial,commercial,Radosa et al 2019,1
+85,Candida dublinensis,commercial,commercial,commercial,Radosa et al 2019,1
+86,Candida metapsilosis,commercial,commercial,commercial,Radosa et al 2019,1
+87,Candida orthopsilosis,commercial,commercial,commercial,Radosa et al 2019,1
+88,Candida parapsilosis,commercial,commercial,commercial,Radosa et al 2019,1
+91,Candida tropicalis,commercial,commercial,commercial,Radosa et al 2019,1
+167,Cryptococcus neoformans,commercial,commercial,commercial,Radosa et al 2019,1
+476,Rhodotorula mucilaginosa,commercial,commercial,commercial,Radosa et al 2019,1
+501,Schizosaccharomyces pombe,commercial,commercial,commercial,Radosa et al 2019,1
+527,Sporidiobolus salmonicolor,commercial,commercial,commercial,Radosa et al 2019,1
+59,Bacillus subtilis,unknown,unspecified,unspecified,Rashidi and Ostrowski 2019,1
+80,Burkholderia sp,unknown,unspecified,unspecified,Rashidi and Ostrowski 2019,1
+200,Enterococcus faecalis,unknown,unspecified,unspecified,Rashidi and Ostrowski 2019,1
+226,Escherichia coli,unknown,unspecified,unspecified,Rashidi and Ostrowski 2019,1
+302,Klebsiella pneumoniae,unknown,unspecified,unspecified,Rashidi and Ostrowski 2019,1
+326,Micrococcus luteus,unknown,unspecified,unspecified,Rashidi and Ostrowski 2019,1
+445,Pseudomonas fluorescens,unknown,unspecified,unspecified,Rashidi and Ostrowski 2019,1
+537,Staphylococcus aureus,unknown,unspecified,unspecified,Rashidi and Ostrowski 2019,1
+41,Auxenochlorella sp,soil,soil,soil,Rendón et al 2025,1
+74,Bracteacoccus sp,soil,soil,soil,Rendón et al 2025,1
+306,Leptosira sp,soil,soil,soil,Rendón et al 2025,1
+390,Parietochloris sp,soil,soil,soil,Rendón et al 2025,1
+327,Micrococcus lysodeikticus,commercial,commercial,commercial,Rosenthal et al 1969,1
+298,Klebsiella pneumoniae,commercial,commercial,commercial,Rubin et al 2019,1
+535,Staphylococcus aureus,commercial,commercial,commercial,Rubin et al 2019,1
+127,Chlorogonium elongatum,unknown,unspecified,unspecified,Sakaguchi et al 1998,1
+128,Chlorogonium elongatum,unknown,unspecified,unspecified,Sakaguchi et al 2001,1
+11,Agrobacterium sp,unknown,unspecified,unspecified,Saleem et al. 2013,1
+279,Janthinobacterium sp,unknown,unspecified,unspecified,Saleem et al. 2013,1
+330,Micrococcus sp,unknown,unspecified,unspecified,Saleem et al. 2013,1
+475,Rhodococcus sp,unknown,unspecified,unspecified,Saleem et al. 2013,1
+595,Williamsia sp,unknown,unspecified,unspecified,Saleem et al. 2013,1
+25,Aphelenchoides rutgersi,unknown,unspecified,unspecified,Sayre 1973,1
+27,Aphelenchus avenae,unknown,unspecified,unspecified,Sayre 1973,1
+273,Heterodera trifolii,unknown,unspecified,unspecified,Sayre 1973,1
+311,Meloidogyne incognita,unknown,unspecified,unspecified,Sayre 1973,1
+479,Rotylenchulus reniformis,unknown,unspecified,unspecified,Sayre 1973,1
+26,Aphelenchoides rutgersi,unknown,unspecified,unspecified,Sayre and Wergin 1989,1
+79,Burkholderia sp,commercial,commercial,commercial,Schulz-Bohm et al. 2017,1
+146,Collimonas pratensis,commercial,commercial,commercial,Schulz-Bohm et al. 2017,1
+195,Dyella sp,commercial,commercial,commercial,Schulz-Bohm et al. 2017,1
+278,Janthinobacterium sp,commercial,commercial,commercial,Schulz-Bohm et al. 2017,1
+370,Paenibacillus sp,commercial,commercial,commercial,Schulz-Bohm et al. 2017,1
+453,Pseudomonas sp,commercial,commercial,commercial,Schulz-Bohm et al. 2017,1
+432,Pseudomonas fluorescens,commercial,commercial,commercial,Shannon et al 2006,1
+49,Bacillus sp,unknown,unspecified,unspecified,Shikano et al 1990,1
+457,Pseudomonas sp,unknown,unspecified,unspecified,Shikano et al 1990,1
+46,Bacillus pumilus,commercial,commercial,commercial,Shu et al. 2021,1
+62,Bacillus thuringiensis,commercial,commercial,commercial,Shu et al. 2021,1
+77,Brevibacillus laterosporus,commercial,commercial,commercial,Shu et al. 2021,1
+158,Corynebacterium casei,commercial,commercial,commercial,Shu et al. 2021,1
+275,Hyphomicrobium denitrificans,commercial,commercial,commercial,Shu et al. 2021,1
+299,Klebsiella pneumoniae,commercial,commercial,commercial,Shu et al. 2021,1
+308,Lysinibacillus varians,commercial,commercial,commercial,Shu et al. 2021,1
+369,Paenibacillus polymyxa,commercial,commercial,commercial,Shu et al. 2021,1
+385,Paracoccus denitrificans,commercial,commercial,commercial,Shu et al. 2021,1
+433,Pseudomonas fluorescens,commercial,commercial,commercial,Shu et al. 2021,1
+509,Shewanella decolorationis,commercial,commercial,commercial,Shu et al. 2021,1
+516,Sphingobium hydrophobicum,commercial,commercial,commercial,Shu et al. 2021,1
+597,Xanthomonas campestris,commercial,commercial,commercial,Shu et al. 2021,1
+213,Escherichia coli,commercial,commercial,commercial,Sillo et al 2008,1
+190,Dunaliella salina,unknown,unspecified,unspecified,Simpson and Patterson 1995,1
+191,Dunaliella sp,unknown,unspecified,unspecified,Simpson and Patterson 1995,1
+193,Dunaliella viridis,unknown,unspecified,unspecified,Simpson and Patterson 1995,1
+76,Bradyrhizobium sp,commercial,commercial,commercial,Sinclair and Alexander 1989,1
+,Micrococcus flavus,commercial,commercial,commercial,Sinclair and Alexander 1989,1
+320,Micrococcus flavus,soil,soil,soil,Sinclair and Alexander 1989,1
+,Pseudomonas sp,sewage,other,sewage,Sinclair and Alexander 1989,1
+455,Pseudomonas sp,freshwater,other,freshwater,Sinclair and Alexander 1989,1
+519,Sphingomonas paucimobilis,soil,soil,soil,Sinclair et al 1981,1
+21,Ankistrodesmus braunii,commercial,commercial,commercial,Smirnov et al. 2011,1
+22,Ankistrodesmus falcatus,commercial,commercial,commercial,Smirnov et al. 2011,1
+23,Ankistrodesmus rotundus,commercial,commercial,commercial,Smirnov et al. 2011,1
+72,Bracteacoccus grandis,commercial,commercial,commercial,Smirnov et al. 2011,1
+73,Bracteacoccus minor,commercial,commercial,commercial,Smirnov et al. 2011,1
+110,Chlorella paramecii,commercial,commercial,commercial,Smirnov et al. 2011,1
+111,Chlorella pyrenoidosa,commercial,commercial,commercial,Smirnov et al. 2011,1
+112,Chlorella sacchorophila,commercial,commercial,commercial,Smirnov et al. 2011,1
+113,Chlorella sorokiniana,commercial,commercial,commercial,Smirnov et al. 2011,1
+117,Chlorella terricola,commercial,commercial,commercial,Smirnov et al. 2011,1
+118,Chlorella variegata,commercial,commercial,commercial,Smirnov et al. 2011,1
+121,Chlorella vulgaris,commercial,commercial,commercial,Smirnov et al. 2011,1
+124,Chlorococcum minutum,commercial,commercial,commercial,Smirnov et al. 2011,1
+126,Chlorococcum punctatum,commercial,commercial,commercial,Smirnov et al. 2011,1
+393,Pediastrum boryanum,commercial,commercial,commercial,Smirnov et al. 2011,1
+499,Scenedesmus basiliensis,commercial,commercial,commercial,Smirnov et al. 2011,1
+564,Tetradesmus lagerheimii,commercial,commercial,commercial,Smirnov et al. 2011,1
+565,Tetradesmus obliquus,commercial,commercial,commercial,Smirnov et al. 2011,1
+571,Tribonema gayanum,commercial,commercial,commercial,Smirnov et al. 2011,1
+65,Blastomyces dermatitidis,commercial,commercial,commercial,Steenbergen et al 2004,1
+84,Candida albicans,commercial,commercial,commercial,Steenbergen et al 2004,1
+274,Histoplasma capsulatum,commercial,commercial,commercial,Steenbergen et al 2004,1
+490,Saccharomyces cerevisiae,commercial,commercial,commercial,Steenbergen et al 2004,1
+531,Sporothrix schenckii,commercial,commercial,commercial,Steenbergen et al 2004,1
+92,Carteria obtusa,unknown,unspecified,unspecified,Surek and Melkonian 1980,1
+99,Chlamydomonas cribrum,unknown,unspecified,unspecified,Surek and Melkonian 1980,1
+100,Chlamydomonas debaryana,unknown,unspecified,unspecified,Surek and Melkonian 1980,1
+101,Chlamydomonas eugametos,unknown,unspecified,unspecified,Surek and Melkonian 1980,1
+106,Chlamydomonas reinhardtii,unknown,unspecified,unspecified,Surek and Melkonian 1980,1
+122,Chloridella sp,unknown,unspecified,unspecified,Surek and Melkonian 1980,1
+123,Chlorococcum echinozygotum,unknown,unspecified,unspecified,Surek and Melkonian 1980,1
+125,Chlorococcum multinucleatum,unknown,unspecified,unspecified,Surek and Melkonian 1980,1
+129,Chlorogonium euchlorum,unknown,unspecified,unspecified,Surek and Melkonian 1980,1
+232,Eudorina elegans,unknown,unspecified,unspecified,Surek and Melkonian 1980,1
+263,Gloeocystis gigas,unknown,unspecified,unspecified,Surek and Melkonian 1980,1
+266,Gonium pectorale,unknown,unspecified,unspecified,Surek and Melkonian 1980,1
+267,Haematococcus lacustris,unknown,unspecified,unspecified,Surek and Melkonian 1980,1
+271,Heterococcus chodatii,unknown,unspecified,unspecified,Surek and Melkonian 1980,1
+376,Pandorina morum,unknown,unspecified,unspecified,Surek and Melkonian 1980,1
+556,Stephanosphaera pluvialis,unknown,unspecified,unspecified,Surek and Melkonian 1980,1
+590,Volvox aureus,unknown,unspecified,unspecified,Surek and Melkonian 1980,1
+360,Nucleotaenium sp,soil,soil,soil,Suthaus and Hess 2025,1
+2,Acanthamoeba sp,commercial,commercial,commercial,Tapia et al. 2013,1
+259,Giardia intestinalis,commercial,commercial,commercial,Tapia et al. 2013,1
+346,Naegleria fowleri,commercial,commercial,commercial,Tapia et al. 2013,1
+348,Naegleria gruberi,commercial,commercial,commercial,Tapia et al. 2013,1
+568,Toxoplasma gondii,animal,other,animal tissue,Tapia et al. 2013,1
+573,Trypanosoma cruzi,animal,other,animal tissue,Tapia et al. 2013,1
+10,Aeromonas sp,freshwater,other,freshwater,Taylor and Berger 1976,1
+44,Bacillus cereus,freshwater,other,freshwater,Taylor and Berger 1976,1
+58,Bacillus subtilis,freshwater,other,freshwater,Taylor and Berger 1976,1
+289,Klebsiella aerogenes,freshwater,other,freshwater,Taylor and Berger 1976,1
+329,Micrococcus sp,freshwater,other,freshwater,Taylor and Berger 1976,1
+441,Pseudomonas fluorescens,freshwater,other,freshwater,Taylor and Berger 1976,1
+507,Serratia marcescens,freshwater,other,freshwater,Taylor and Berger 1976,1
+18,Alcaligenes faecalis,commercial,commercial,commercial,Upadhyay 1967,1
+53,Bacillus subtilis,commercial,commercial,commercial,Upadhyay 1967,1
+159,Corynebacterium xerosis,commercial,commercial,commercial,Upadhyay 1967,1
+199,Enterococcus faecalis,commercial,commercial,commercial,Upadhyay 1967,1
+214,Escherichia coli,commercial,commercial,commercial,Upadhyay 1967,1
+284,Klebsiella aerogenes,commercial,commercial,commercial,Upadhyay 1967,1
+322,Micrococcus luteus,commercial,commercial,commercial,Upadhyay 1967,1
+328,Micrococcus lysodeikticus,commercial,commercial,commercial,Upadhyay 1967,1
+415,Priestia megaterium,commercial,commercial,commercial,Upadhyay 1967,1
+434,Pseudomonas fluorescens,commercial,commercial,commercial,Upadhyay 1967,1
+498,Salmonella typhosa,commercial,commercial,commercial,Upadhyay 1967,1
+536,Staphylococcus aureus,commercial,commercial,commercial,Upadhyay 1967,1
+538,Staphylococcus epidermidis,commercial,commercial,commercial,Upadhyay 1967,1
+581,Vibrio cholerae,commercial,commercial,commercial,Upadhyay 1967,1
+47,Bacillus sp,commercial,commercial,commercial,Van Rooyen 1932,1
+60,Bacillus suipestifer,commercial,commercial,commercial,Van Rooyen 1932,1
+61,Bacillus suisepticus,commercial,commercial,commercial,Van Rooyen 1932,1
+69,Bordetella pertussis,commercial,commercial,commercial,Van Rooyen 1932,1
+170,Cryptococcus pararoseus,commercial,commercial,commercial,Van Rooyen 1932,1
+202,Enterococcus sp,commercial,commercial,commercial,Van Rooyen 1932,1
+215,Escherichia coli,commercial,commercial,commercial,Van Rooyen 1932,1
+304,Lactococcus lactis,commercial,commercial,commercial,Van Rooyen 1932,1
+334,Moraxella catarrhalis,commercial,commercial,commercial,Van Rooyen 1932,1
+352,Neisseria meningitidis,commercial,commercial,commercial,Van Rooyen 1932,1
+353,Neisseria sp,commercial,commercial,commercial,Van Rooyen 1932,1
+496,Salmonella enterica,commercial,commercial,commercial,Van Rooyen 1932,1
+497,Salmonella pullorum,commercial,commercial,commercial,Van Rooyen 1932,1
+511,Shigella dysenteriae,commercial,commercial,commercial,Van Rooyen 1932,1
+559,Streptococcus haemolyticus,commercial,commercial,commercial,Van Rooyen 1932,1
+560,Streptococcus pneumoniae,commercial,commercial,commercial,Van Rooyen 1932,1
+561,Streptococcus viridans,commercial,commercial,commercial,Van Rooyen 1932,1
+582,Vibrio cholerae,commercial,commercial,commercial,Van Rooyen 1932,1
+584,Vibrio paracholerae,commercial,commercial,commercial,Van Rooyen 1932,1
+601,Yersinia pestis,commercial,commercial,commercial,Van Rooyen 1932,1
+37,Aspergillus fumigatus,animal,other,animal tissue,Van Waeyenberghe et al 2013,1
+28,Apusomonas proboscidea,soil,soil,soil,Vickerman et al. 2005,1
+66,Bodo saltans,soil,soil,soil,Vickerman et al. 2005,1
+264,Goniomonas truncata,soil,soil,soil,Vickerman et al. 2005,1
+413,Ploeotia sp,soil,soil,soil,Vickerman et al. 2005,1
+477,Rhynchobodo sp,soil,soil,soil,Vickerman et al. 2005,1
+532,Spumella sp,soil,soil,soil,Vickerman et al. 2005,1
+13,Agrobacterium tumefaciens,commercial,commercial,commercial,Weekers et al. 1993,1
+29,Arthrobacter simplex,commercial,commercial,commercial,Weekers et al. 1993,1
+54,Bacillus subtilis,commercial,commercial,commercial,Weekers et al. 1993,1
+216,Escherichia coli,commercial,commercial,commercial,Weekers et al. 1993,1
+285,Klebsiella aerogenes,commercial,commercial,commercial,Weekers et al. 1993,1
+416,Priestia megaterium,commercial,commercial,commercial,Weekers et al. 1993,1
+435,Pseudomonas fluorescens,commercial,commercial,commercial,Weekers et al. 1993,1
+14,Agrobacterium tumefaciens,commercial,commercial,commercial,Weekers et al. 1994,1
+30,Arthrobacter simplex,commercial,commercial,commercial,Weekers et al. 1994,1
+55,Bacillus subtilis,commercial,commercial,commercial,Weekers et al. 1994,1
+217,Escherichia coli,commercial,commercial,commercial,Weekers et al. 1994,1
+286,Klebsiella aerogenes,commercial,commercial,commercial,Weekers et al. 1994,1
+323,Micrococcus luteus,commercial,commercial,commercial,Weekers et al. 1994,1
+417,Priestia megaterium,commercial,commercial,commercial,Weekers et al. 1994,1
+436,Pseudomonas fluorescens,commercial,commercial,commercial,Weekers et al. 1994,1
+15,Agrobacterium tumefaciens,commercial,commercial,commercial,Weekers et al. 1995,1
+16,Agrobacterium tumefaciens,commercial,commercial,commercial,Weekers et al. 1995,1
+31,Arthrobacter simplex,commercial,commercial,commercial,Weekers et al. 1995,1
+32,Arthrobacter simplex,commercial,commercial,commercial,Weekers et al. 1995,1
+56,Bacillus subtilis,commercial,commercial,commercial,Weekers et al. 1995,1
+57,Bacillus subtilis,commercial,commercial,commercial,Weekers et al. 1995,1
+130,Chromatium vinosum,commercial,commercial,commercial,Weekers et al. 1995,1
+131,Chromatium vinosum,commercial,commercial,commercial,Weekers et al. 1995,1
+218,Escherichia coli,commercial,commercial,commercial,Weekers et al. 1995,1
+220,Escherichia coli,commercial,commercial,commercial,Weekers et al. 1995,1
+287,Klebsiella aerogenes,commercial,commercial,commercial,Weekers et al. 1995,1
+288,Klebsiella aerogenes,commercial,commercial,commercial,Weekers et al. 1995,1
+324,Micrococcus luteus,commercial,commercial,commercial,Weekers et al. 1995,1
+325,Micrococcus luteus,commercial,commercial,commercial,Weekers et al. 1995,1
+418,Priestia megaterium,commercial,commercial,commercial,Weekers et al. 1995,1
+419,Priestia megaterium,commercial,commercial,commercial,Weekers et al. 1995,1
+437,Pseudomonas fluorescens,commercial,commercial,commercial,Weekers et al. 1995,1
+439,Pseudomonas fluorescens,commercial,commercial,commercial,Weekers et al. 1995,1
+505,Serratia marcescens,commercial,commercial,commercial,Weekers et al. 1995,1
+506,Serratia marcescens,commercial,commercial,commercial,Weekers et al. 1995,1
+261,Globodera rostochiensis,soil,soil,soil,Winslow and Williams 1957,1
+272,Heterodera schachtii,soil,soil,soil,Winslow and Williams 1957,1
+438,Pseudomonas fluorescens,commercial,commercial,commercial,Wright et al 1995,1
+135,Clarkus sp,soil,soil,soil,Yeates and Foissner 1995,1
+141,Cobbonchus sp,soil,soil,soil,Yeates and Foissner 1995,1
+189,Dorylaimus sp,soil,soil,soil,Yeates and Foissner 1995,1
+276,Ironus sp,soil,soil,soil,Yeates and Foissner 1995,1
+332,Mononchus sp,soil,soil,soil,Yeates and Foissner 1995,1
+409,Plectus sp,soil,soil,soil,Yeates and Foissner 1995,1
+567,Tobrilus sp,soil,soil,soil,Yeates and Foissner 1995,1
+510,Shewanella decolorationis,commercial,commercial,commercial,Yu et al. 2022,1
