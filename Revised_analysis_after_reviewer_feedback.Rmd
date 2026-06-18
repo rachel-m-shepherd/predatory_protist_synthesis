@@ -1,0 +1,955 @@
+---
+title: "Revised Predatory Protist Synthesis"
+author: "Rachel Shepherd"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+In this analysis, we will analyze the literature studying protist predators
+
+### Load packages
+```{r loading packages, message=FALSE}
+library(tidyverse)
+library(ggpattern)
+library(mctoolsr)
+library(readr)
+library(bipartite)
+```
+
+### Load files
+```{r loading files}
+# full database
+db <- read.csv(file = "full_lit_review_after_revisions.csv")
+```
+
+```{r make sure nothing is coded wrong for key filtering}
+unique(db$paper_mentions_soil)
+unique(db$predator_env_broad)
+unique(db$commercial_pred_originally_soil)
+unique(db$best_env_pred)
+sort(unique(db$reference))
+```
+
+## Summary of research papers 
+### Only include the papers that mention soil or use soil isolated protists
+```{r soil papers}
+soil_papers = db %>%
+  filter(paper_mentions_soil == "TRUE")
+length(unique(soil_papers$reference))
+#commercial_pred_originally_soil == "TRUE"
+#predator_env_broad == "soil"
+```
+
+### How many papers with soil protists (genus level) are included in our database? 
+```{r soil relevant genera}
+soil_relevant = soil_papers %>%
+  filter(predator_genus_found_in_soil == "yes")%>%
+  filter(genus != "unknown")
+length(unique(soil_relevant$reference))
+```
+
+### How many papers isolated protists from the soil? 
+```{r soil isolated species}
+soil_isolated = soil_papers %>%
+  filter(predator_env_isolated == "soil") %>%
+  filter(genus != "unknown")
+unique_soil_isolated = unique(soil_isolated$reference)
+length(unique_soil_isolated)
+```
+
+### Use the soil relevant (genus level) protist studies for downstream analyses
+```{r}
+all_soil = soil_relevant %>%
+  filter(predator_genus_found_in_soil == "yes") %>%
+  filter(genus != "unknown") 
+```
+
+## How many unique references?
+```{r unique references}
+sort(unique(all_soil$reference))
+```
+
+## How many unique protist forms? 
+```{r unique forms}
+sort(unique(all_soil$form))
+```
+
+## How many unique protist phyla? 
+```{r unique phyla}
+sort(unique(all_soil$phylum))
+```
+
+## How many unique protist genera? 
+```{r unique genera}
+sort(unique(all_soil$genus))
+```
+
+## How many unique protist species? 
+```{r unique species} 
+sort(unique(all_soil$genus_sp))
+```
+
+## What is the distribution of the top predator genera studied? 
+```{r top studied predator genera}
+# summarize data: count occurrences of each genus
+genus_summary <- all_soil %>%
+  distinct(genus_sp, reference,.keep_all = TRUE) %>%
+  group_by(genus, euk_supergroup) %>%
+  summarise(count = n(), .groups = "drop")
+
+top_genera = genus_summary %>%
+  filter(count > 5)
+
+top_species_summary <- all_soil %>%
+  distinct(genus_sp, reference,.keep_all = TRUE) %>%
+  filter(genus %in% top_genera$genus) %>%
+  group_by(genus, genus_sp ,euk_supergroup) %>%
+  summarise(count = n(), .groups = "drop")
+
+# reorder species by decreasing total count
+top_species_summary <- top_species_summary %>%
+  group_by(genus) %>%
+  mutate(total_genus_count = sum(count)) %>%
+  ungroup() %>%
+  mutate(genus = fct_reorder(genus, total_genus_count, .desc = FALSE))
+
+ggplot(top_species_summary, aes(x = count, y = genus, fill = euk_supergroup)) +
+  geom_bar(stat = "identity", position = "stack", color = "black") +  # black border for stacks
+  geom_text(aes(label = genus_sp),
+            position = position_stack(vjust = 0.5),
+            size = 3,
+            color = "black") +
+  scale_fill_manual(values = c("Amoebozoa" = "purple", "Discoba" = "blue", "CRuMs" = "pink4","SAR-Stramenopiles" = "darkgreen",
+                               "SAR-Alveolata" = "gold", "SAR-Rhizaria" = "darkred", "unknown" = "grey")) + 
+  labs(x = "Count",
+       y = "Species",
+       fill = "Eukaryotic Supergroup") +
+  theme_minimal() 
+```
+
+## What are the protist forms studied? 
+```{r distribution of forms studied}
+form_summary = all_soil %>%
+  distinct(genus_sp, reference,.keep_all = TRUE) %>%
+  filter(genus != "unknown") %>%
+  group_by(form) %>%
+  summarise(count = n(), .groups = "drop")
+
+# reorder species by decreasing total count
+form_summary$form <- reorder(form_summary$form, form_summary$count)
+
+# Create horizontal stacked bar plot with patterns
+ggplot(form_summary, aes(y = form, x = count)) +
+  geom_bar(stat = "identity",
+           fill = "grey",
+           color = "black") +
+  labs(x = "Count",
+       y = "Form"
+       ) +
+  theme_minimal() 
+```
+## Where are the predatory protists sourced/isolated from? 
+```{r predator source}
+env_pred_summary = all_soil %>%
+  distinct(genus_sp, reference, .keep_all = TRUE) %>%
+  group_by(predator_env_broad) %>%
+  summarise(count = n(), .groups = "drop") %>%
+  mutate(percent = count / sum(count) * 100) 
+
+
+env_pred_summary$predator_env_broad = factor(env_pred_summary$predator_env_broad, levels=c("other",
+                                                                               "unspecified",
+                                                                               "commercial",
+                                                                               "soil"))
+
+ggplot(env_pred_summary, aes(x = "All Environments", y = percent, fill = predator_env_broad)) +
+  geom_bar(stat = "identity", width = 0.5) +
+  geom_text(aes(label = paste0(round(percent), "%")), 
+            position = position_stack(vjust = 0.5), color = "black", size = 4) +
+  labs(x = NULL, y = "Percent", fill = "Environment") +
+  scale_fill_manual(values = c("commercial" =  "#635e58",
+                               "soil" = "#895129",
+                               "unspecified" = "#808080",
+                               "other" = "#d6d6d6")) +
+  theme_minimal() +
+  coord_flip()
+```
+## Are the commercial predators originally from soil? 
+```{r adding commercial but originally isolated from soil in soil category}
+env_pred_summary_inc = all_soil %>%
+  distinct(genus_sp, reference, .keep_all = TRUE) %>%
+  group_by(best_env_pred) %>%
+  summarise(count = n(), .groups = "drop") %>%
+  mutate(percent = count / sum(count) * 100) 
+
+env_pred_summary_inc$best_env_pred = factor(env_pred_summary_inc$best_env_pred, levels=c("other",
+                                                                               "unspecified",
+                                                                               "commercial",
+                                                                               "commercial (originally isolated from soil)",
+                                                                               "soil"))
+
+ggplot(env_pred_summary_inc, aes(x = "All Environments", y = percent, fill = best_env_pred)) +
+  geom_bar(stat = "identity", width = 0.5) +
+  geom_text(aes(label = paste0(round(percent), "%")), 
+            position = position_stack(vjust = 0.5), color = "black", size = 4) +
+  labs(x = NULL, y = "Percent", fill = "Environment") +
+  scale_fill_manual(values = c("commercial" =  "#635e58",
+                               "commercial (originally isolated from soil)" = "tan",
+                               "soil" = "#895129",
+                               "unspecified" = "#808080",
+                               "other" = "#d6d6d6")) +
+  theme_minimal() +
+  coord_flip()
+```
+## Diving into the protists groups for the figure above (specifically isolated from soil or commercial)
+```{r predators soil vs commercial}
+com_soil = c("commercial", "soil")
+
+soil_commercial_pred_gen_figure = all_soil %>%
+  distinct(genus_sp, reference,.keep_all = TRUE) %>%
+  group_by(euk_supergroup, predator_env_broad) %>%
+  summarise(count = n(), .groups = "drop") %>%
+  mutate(percent = count / sum(count) * 100) %>%
+  filter(predator_env_broad %in% com_soil) 
+
+ggplot(soil_commercial_pred_gen_figure, aes(x = euk_supergroup, y = percent, group = predator_env_broad)) +
+  geom_point(aes(colour = predator_env_broad), size = 4, shape = 19) +
+  theme_classic() +
+  scale_colour_manual(values = c("#635e58", "#895129")) +
+  theme(
+    panel.grid.major.y = element_blank(),
+    panel.border = element_blank(),
+    axis.ticks.y = element_blank()
+  )
+
+```
+
+## How is this split different with commercial but originally isolated from soil? 
+```{r predators soil vs commercial + commercial originally isolated from soil}
+com_soil_inc = c("commercial", "soil", "commercial (originally isolated from soil)")
+
+soil_commercial_pred_gen_figure_inc = all_soil %>%
+  distinct(genus_sp, reference,.keep_all = TRUE) %>%
+  group_by(euk_supergroup, best_env_pred) %>%
+  summarise(count = n(), .groups = "drop") %>%
+  mutate(percent = count / sum(count) * 100) %>%
+  filter(best_env_pred %in% com_soil_inc) 
+
+ggplot(soil_commercial_pred_gen_figure_inc, aes(x = euk_supergroup, y = percent, group = best_env_pred)) +
+  geom_point(aes(colour = best_env_pred), size = 4, shape = 19) +
+  theme_classic() +
+  scale_colour_manual(values = c("#635e58", "tan", "#895129")) +
+  theme(
+    panel.grid.major.y = element_blank(),
+    panel.border = element_blank(),
+    axis.ticks.y = element_blank()
+  )
+```
+
+## Where are the prey isolated from? 
+```{r prey source}
+# summarize data: count occurrences of each genus
+prey_gen_summary = all_soil %>%
+  group_by(prey_genus_sp, prey_env_broadest, reference) %>%
+  distinct(reference) %>%
+  summarise(count = n(), .groups = "drop") %>%
+  ungroup() %>%
+  group_by(prey_env_broadest) %>%
+  summarise(total = n(), .groups = "drop") %>%
+  mutate(percent = total / sum(total) * 100) 
+
+prey_gen_summary$prey_env_broadest = factor(prey_gen_summary$prey_env_broadest, levels=c("other",
+                                                                               "unspecified",
+                                                                               "commercial",
+                                                                               "soil"))
+
+ggplot(prey_gen_summary, aes(x = "All Environments", y = percent, fill = prey_env_broadest)) +
+  geom_bar(stat = "identity", width = 0.5) +
+  geom_text(aes(label = paste0(round(percent), "%")), 
+            position = position_stack(vjust = 0.5), color = "black", size = 4) +
+  labs(x = NULL, y = "Percent", fill = "Environment") +
+  scale_fill_manual(values = c("commercial" =  "#635e58",
+                               "soil" = "#895129",
+                               "unspecified" = "#808080",
+                               "other" = "#d6d6d6")) +
+  theme_minimal() +
+  coord_flip()
+```
+
+## Are any of the commercially isolated prey from soil? 
+```{r prey source + commercial originally isolated from soil}
+# summarize data: count occurrences of each genus
+prey_gen_summary_inc = all_soil %>%
+  group_by(prey_genus_sp, best_env_prey, reference) %>%
+  distinct(reference) %>%
+  summarise(count = n(), .groups = "drop") %>%
+  ungroup() %>%
+  group_by(best_env_prey) %>%
+  summarise(total = n(), .groups = "drop") %>%
+  mutate(percent = total / sum(total) * 100) 
+
+prey_gen_summary_inc$best_env_prey = factor(prey_gen_summary_inc$best_env_prey, levels=c("other",
+                                                                               "unspecified",
+                                                                               "commercial",
+                                                                               "commercial (originally isolated from soil)",
+                                                                               "soil"))
+
+ggplot(prey_gen_summary_inc, aes(x = "All Environments", y = percent, fill = best_env_prey)) +
+  geom_bar(stat = "identity", width = 0.5) +
+  geom_text(aes(label = paste0(round(percent), "%")), 
+            position = position_stack(vjust = 0.5), color = "black", size = 4) +
+  labs(x = NULL, y = "Percent", fill = "Environment") +
+  scale_fill_manual(values = c("commercial" =  "#635e58",
+                               "commercial (originally isolated from soil)" = "tan",
+                               "soil" = "#895129",
+                               "unspecified" = "#808080",
+                               "other" = "#d6d6d6")) +
+  theme_minimal() +
+  coord_flip()
+
+```
+
+## Diving into the prey groups for the figure above (specifically isolated from soil or commercial)
+```{r prey soil vs commercial}
+com_soil = c("commercial", "soil")
+
+soil_commercial_prey_gen_figure = all_soil %>%
+  distinct(prey_genus_sp, reference, .keep_all = TRUE) %>%
+  group_by(broad_prey_cat_c, prey_env_broadest) %>%
+  summarise(count = n(), .groups = "drop") %>%
+  mutate(percent = count / sum(count) * 100) %>%
+  filter(prey_env_broadest %in% com_soil) 
+
+soil_commercial_prey_gen_figure$broad_prey_cat_c = factor(soil_commercial_prey_gen_figure$broad_prey_cat_c, levels=c("algae", "bacteria","fungi", "nematode", "protist"))
+
+ggplot(soil_commercial_prey_gen_figure, aes(x = broad_prey_cat_c, y = percent, group = prey_env_broadest)) +
+  geom_point(aes(colour = prey_env_broadest), size = 4, shape = 19) +
+  theme_classic() +
+  scale_colour_manual(values = c("#635e58", "#895129")) +
+  theme(
+    panel.grid.major.y = element_blank(),
+    panel.border = element_blank(),
+    axis.ticks.y = element_blank())
+```
+## Were any of the commercial prey originally from soil? 
+```{r prey soil vs commercial + commercial originally isolated from soil}
+com_soil_inc = c("commercial", "soil", "commercial (originally isolated from soil)")
+
+soil_commercial_prey_gen_figure_inc = all_soil %>%
+  distinct(prey_genus_sp, reference, .keep_all = TRUE) %>%
+  group_by(broad_prey_cat_c, best_env_prey) %>%
+  summarise(count = n(), .groups = "drop") %>%
+  mutate(percent = count / sum(count) * 100) %>%
+  filter(best_env_prey %in% com_soil_inc) 
+
+soil_commercial_prey_gen_figure_inc$broad_prey_cat_c = factor(soil_commercial_prey_gen_figure_inc$broad_prey_cat_c, levels=c("algae", "bacteria","fungi", "nematode", "protist"))
+
+ggplot(soil_commercial_prey_gen_figure_inc, aes(x = broad_prey_cat_c, y = percent, group = best_env_prey)) +
+  geom_point(aes(colour = best_env_prey), size = 4, shape = 19) +
+  theme_classic() +
+  scale_colour_manual(values = c("#635e58","tan" ,"#895129")) +
+  theme(
+    panel.grid.major.y = element_blank(),
+    panel.border = element_blank(),
+    axis.ticks.y = element_blank())
+```
+
+## What are the top links between the predators and prey?
+```{r links between predator and prey via bipartite}
+edges_full = all_soil %>% 
+  group_by(euk_supergroup, phylum, order, genus_sp, broad_prey_cat_c, prey_phylum, prey_order, prey_genus_sp) %>%
+  summarise(number_of_consumption_connections = n(), .groups = "drop") 
+
+# filter for > 3 connections
+edges_f = edges_full %>%
+  filter(number_of_consumption_connections >= 3)
+
+# sum duplicate predator-prey interactions
+foodweb_sum <- edges_f %>%
+  group_by(genus_sp, prey_genus_sp) %>%
+  summarize(
+    interactions = sum(number_of_consumption_connections, na.rm = TRUE),
+    .groups = "drop")
+
+# convert to interaction matrix
+web_matrix <- foodweb_sum %>%
+  pivot_wider(
+    names_from = genus_sp,
+    values_from = interactions,
+    values_fill = 0) %>%
+  as.data.frame()
+
+# Set predator names as row names
+rownames(web_matrix) <- web_matrix$prey_genus_sp
+web_matrix$prey_genus_sp <- NULL
+
+# Convert to matrix
+web_matrix <- as.matrix(web_matrix)
+
+# Check dimensions
+dim(web_matrix)
+
+# order for plot
+pred_order <- c(
+  "Acanthamoeba castellanii",
+  "Acanthamoeba sp",
+  "Dictyostelium discoideum",
+  "Comandonia sp",
+  "Thecamoeba similis",
+  "Thecamoeba striata",
+  "Vannella sp",
+  "Filamoeba sp",
+  "Cryptodifflugia oviformis",
+  "Hartmannella sp",
+  "Vermamoeba vermiformis",
+  "Neobodo designis",
+  "Spumella sp",
+  "Paramecium aurelia",
+  "Paramecium multimicronucleatum",
+  "Paramecium tetraurelia",
+  "Cercomonas longicauda",
+  "Cercomonas sp",
+  "Heteromita globosa",
+  "Orciraptor agilis",
+  "Viridiraptor invadens",
+  "Fisculla margaritae",
+  "Fisculla terrestris",
+  "Leptophrys vorax")
+
+web_matrix <- web_matrix[ , pred_order]
+
+prey_order <- c('Eudorina cylindrica',
+'Eudorina elegans',
+'Pandorina charkoviensis',
+'Pandorina morum',
+'Pandorina sp',
+'Paulschulzia pseudovolvox',
+'Paulschulzia tenera',
+'Pleodorina illinoisensis',
+'Volvox aureus',
+'Volvox globator',
+'Volvox sp',
+'Oedogonium cardiacum',
+'Oedogonium stellatum',
+'Spirogyra sp',
+'Cylindrocystis brebissonii',
+'Mougeotia sp',
+'Zygnema pseudogedeanum',
+'Zygnema sp',
+'Closterium cornu',
+'Escherichia coli',
+'Pseudomonas fluorescens',
+'Enterococcus mundtii',
+'Serratia marcescens',
+'Methylobacterium album',
+'Methylocystis sp',
+'Methylosinus sporium',
+'Methylosinus trichosporium',
+'Methylobacter luteus',
+'Micrococcus luteus',
+'Bacillus subtilis',
+'Staphylococcus aureus',
+'Enterococcus faecalis',
+'Burkholderia sp',
+'Klebsiella pneumoniae',
+'Pseudomonas aeruginosa',
+'Arthrobacter simplex',
+'Priestia megaterium',
+'Allochromatium vinosum',
+'Klebsiella aerogenes',
+'Agrobacterium tumefaciens',
+'Pseudomonas chlororaphis',
+'Saccharomyces cerevisiae',
+'Fusarium solani',
+'Fusarium sporotrichioides',
+'Gliomastix murorum',
+'Purpureocillium lilacinum',
+'Solicoccozyma aeria',
+'Papiliotrema laurentii',
+'Mortierella sp',
+'Rhizopus sp',
+'Cryptococcus neoformans',
+'Rosculus ithacus',
+'Colpoda aspera',
+'Acanthamoeba polyphaga',
+'Cryptodifflugia oviformis',
+'Cashia sp',
+'Naegleria gruberi',
+'Nitzschia communis')
+
+web_matrix <- web_matrix[prey_order , ]
+# Plot bipartite network
+plotweb(web_matrix)
+```
+
+## What are the dominant prey types used in the studies
+```{r broad prey cat used in studies}
+# summarize data: count occurrences of each species
+prey_cat = all_soil %>%
+  select(broad_prey_cat_c, prey_genus_sp, reference) %>%
+  group_by(broad_prey_cat_c, prey_genus_sp, reference) %>%
+  distinct(reference) 
+
+broad_prey_sum = prey_cat %>%
+  group_by(broad_prey_cat_c) %>%
+  summarise(count_cat = n(), .groups = "drop")
+
+broad_prey_sum$broad_prey_cat_c = factor(broad_prey_sum$broad_prey_cat_c, levels=c("nematode",
+                                                                               "protist",
+                                                                               "fungi",
+                                                                               "algae", 
+                                                                               "bacteria"))
+
+ggplot(broad_prey_sum, aes(x = count_cat, y = broad_prey_cat_c)) +
+  geom_bar(stat = "identity", position = "stack", fill = "white", color = "black") +  # black border for stacks
+  labs(x = "Count",
+       y = "") +
+  theme_minimal() 
+```
+
+## Dominant bacteria used
+```{r bacterial prey}
+# summarize data: count occurrences of each species
+prey_broad_df = all_soil %>%
+  select(broad_prey_cat_c, prey_genus, prey_genus_sp) %>%
+  distinct()
+
+prey_sp = all_soil %>%
+  select(broad_prey_cat_c, prey_genus_sp, reference) %>%
+  group_by(broad_prey_cat_c, prey_genus_sp, reference) %>%
+  distinct(reference) %>%
+  summarise(count = n(), .groups = "drop") %>%
+  ungroup() %>%
+  group_by(prey_genus_sp) %>%
+  summarise(count_f = n(), .groups = "drop") %>%
+  merge(prey_broad_df, by = "prey_genus_sp")
+
+
+prey_bact = prey_sp %>%
+  filter(broad_prey_cat_c == "bacteria")
+
+# reorder species by decreasing total count
+bact_genus_summary = prey_bact %>%
+  group_by(prey_genus) %>%
+  mutate(total_genus_count = sum(count_f)) %>%
+  ungroup() %>%
+  mutate(prey_genus = fct_reorder(prey_genus, total_genus_count, .desc = FALSE))
+
+top_bact = bact_genus_summary %>%
+  filter(total_genus_count > 2)
+
+ggplot(top_bact, aes(x = count_f, y = prey_genus)) +
+  geom_bar(stat = "identity", position = "stack", fill = "white", color = "black") +  # black border for stacks
+  geom_text(aes(label = prey_genus_sp),
+            position = position_stack(vjust = 0.5),
+            size = 3,
+            color = "black") +
+  labs(x = "Count",
+       y = "Species") +
+  theme_minimal() 
+
+```
+
+## Dominant fungi used
+```{r fungal prey}
+prey_fungi = prey_sp %>%
+  filter(broad_prey_cat_c == "fungi")
+
+# reorder species by decreasing total count
+fungi_genus_summary = prey_fungi %>%
+  group_by(prey_genus) %>%
+  mutate(total_genus_count = sum(count_f)) %>%
+  ungroup() %>%
+  mutate(prey_genus = fct_reorder(prey_genus, total_genus_count, .desc = FALSE))
+
+top_fungi = fungi_genus_summary %>%
+  filter(total_genus_count > 2)
+
+ggplot(top_fungi, aes(x = count_f, y = prey_genus)) +
+  geom_bar(stat = "identity", position = "stack", fill = "white", color = "black") +  # black border for stacks
+  geom_text(aes(label = prey_genus_sp),
+            position = position_stack(vjust = 0.5),
+            size = 3,
+            color = "black") +
+  labs(x = "Count",
+       y = "Species") +
+  theme_minimal() 
+
+```
+
+## Dominant algae used
+```{r algal prey}
+prey_algae = prey_sp %>%
+  filter(broad_prey_cat_c == "algae")
+
+# reorder species by decreasing total count
+algae_genus_summary = prey_algae %>%
+  group_by(prey_genus) %>%
+  mutate(total_genus_count = sum(count_f)) %>%
+  ungroup() %>%
+  mutate(prey_genus = fct_reorder(prey_genus, total_genus_count, .desc = FALSE))
+
+top_algae = algae_genus_summary %>%
+  filter(total_genus_count > 2)
+
+ggplot(top_algae, aes(x = count_f, y = prey_genus)) +
+  geom_bar(stat = "identity", position = "stack", fill = "white", color = "black") +  # black border for stacks
+  geom_text(aes(label = prey_genus_sp),
+            position = position_stack(vjust = 0.5),
+            size = 3,
+            color = "black") +
+  labs(x = "Count",
+       y = "Species") +
+  theme_minimal() 
+```
+## Dominant nematodes used
+```{r nematode prey}
+prey_nematode = prey_sp %>%
+  filter(broad_prey_cat_c == "nematode")
+
+# reorder species by decreasing total count
+nematode_genus_summary = prey_nematode %>%
+  group_by(prey_genus) %>%
+  mutate(total_genus_count = sum(count_f)) %>%
+  ungroup() %>%
+  mutate(prey_genus = fct_reorder(prey_genus, total_genus_count, .desc = FALSE))
+
+top_nematode = nematode_genus_summary %>%
+  filter(total_genus_count > 1)
+
+ggplot(top_nematode, aes(x = count_f, y = prey_genus)) +
+  geom_bar(stat = "identity", position = "stack", fill = "white", color = "black") +  # black border for stacks
+  geom_text(aes(label = prey_genus_sp),
+            position = position_stack(vjust = 0.5),
+            size = 3,
+            color = "black") +
+  labs(x = "Count",
+       y = "Species") +
+  theme_minimal() 
+
+```
+## Dominant protists used
+```{r protist prey}
+prey_protist = prey_sp %>%
+  filter(broad_prey_cat_c == "protist")
+
+# reorder species by decreasing total count
+protist_genus_summary = prey_protist %>%
+  group_by(prey_genus) %>%
+  mutate(total_genus_count = sum(count_f)) %>%
+  ungroup() %>%
+  mutate(prey_genus = fct_reorder(prey_genus, total_genus_count, .desc = FALSE))
+
+top_protist = protist_genus_summary %>%
+  filter(total_genus_count > 2)
+
+ggplot(top_protist, aes(x = count_f, y = prey_genus)) +
+  geom_bar(stat = "identity", position = "stack", fill = "white", color = "black") +  # black border for stacks
+  geom_text(aes(label = prey_genus_sp),
+            position = position_stack(vjust = 0.5),
+            size = 3,
+            color = "black") +
+  labs(x = "Count",
+       y = "Species") +
+  theme_minimal() 
+
+```
+
+## How does this distribution of protists tested represent what we know to be abundant in soil?
+We will look into this using the data from Oliverio et al. (2020) - a global soil protist paper
+```{r import Oliverio et al. 2020 ASV and mapping files using mctoolsr}
+# import OTU/ASV file from figshare
+tax_table = 'Protist_ASV_table_wTax.txt' 
+# these are the metadata
+map_fp = 'Protist_sample_metadata.txt' 
+input_prot_glob = load_taxa_table(tax_table, map_fp) 
+```
+
+# Filter to just include predatory protists 
+```{r filtering for just predatory protists}
+glob_pred = filter_taxa_from_input(input_prot_glob, taxa_to_remove = c("Chlorophyta", "Apicomplexa",
+                                                                       "Ochrophyta", "c_Oomycota"))
+
+glob_pred_RA = convert_to_relative_abundances(glob_pred)
+
+# make sure columns add to 1 
+sort(colSums(glob_pred_RA$data_loaded))
+```
+
+## How much of the relative abundance and how many of the ASVs from the global soils paper are cercozoa and ciliophora? 
+```{r relative abund and ASVs from Cercozoa and Ciliophora}
+# Cercozoa relative abund
+input_cerc = filter_taxa_from_input(glob_pred_RA, taxa_to_keep = c("Cercozoa"))
+mean(colSums(input_cerc$data_loaded))
+
+# Ciliophora relative abund
+input_cil = filter_taxa_from_input(glob_pred_RA, taxa_to_keep = c("Ciliophora"))
+mean(colSums(input_cil$data_loaded)) 
+
+# Cercozoa + Ciliophora relative abund
+mean(colSums(input_cerc$data_loaded)) + mean(colSums(input_cil$data_loaded)) 
+
+# % Cercozoa ASVs
+cerc_ASVs = glob_pred_RA$taxonomy_loaded %>%
+  filter(taxonomy3 ==  "Cercozoa")
+length(cerc_ASVs$taxonomy8)/length(glob_pred_RA$taxonomy_loaded$taxonomy8)
+
+# % Ciliophora ASVs
+cil_ASVs = glob_pred_RA$taxonomy_loaded %>%
+  filter(taxonomy3 ==  "Ciliophora")
+length(cil_ASVs$taxonomy8)/length(glob_pred_RA$taxonomy_loaded$taxonomy8)
+
+# % Cercozoa + Ciliophora ASVs
+cerc_cil_ASVs = rbind(cerc_ASVs, cil_ASVs)
+length(cerc_cil_ASVs$taxonomy8)/length(glob_pred_RA$taxonomy_loaded$taxonomy8)
+```
+## Comparing this relative abundance to the current study 
+```{r current study relative abundance of Cercozoa and Ciliophora}
+cerc_cons = all_soil %>%
+  filter(phylum == "Cercozoa")
+
+cil_cons = all_soil %>%
+  filter(phylum == "Ciliophora")
+
+cerc_cil_cons = rbind(cerc_cons, cil_cons)
+
+# % Cercozoa
+length(cerc_cons$phylum)/length(all_soil$phylum)
+
+# % Ciliophora
+length(cil_cons$phylum)/length(all_soil$phylum)
+
+# % Cercozoa + Ciliophora
+length(cerc_cil_cons$phylum)/length(all_soil$phylum)
+```
+
+## Make a figure to show this discrepency
+```{r figure to show discrepency}
+# summarize at the phylum level
+glob_taxa = summarize_taxonomy(glob_pred_RA, level = 3,
+                                  report_higher_tax = FALSE)
+
+mean_glob_taxa = as.data.frame(rowMeans(glob_taxa)) %>%
+  rename(relative_abund_glob = "rowMeans(glob_taxa)")
+mean_glob_taxa$old_phylum = rownames(glob_taxa)
+mean_glob_taxa$phylum = rownames(glob_taxa)
+
+
+# List of phyla you want to keep
+keep_phyla_glob <- c("Cercozoa", "Ciliophora", "Conosa", "Lobosa")
+
+# Recode phylum names
+mean_glob_taxa_recode <- mean_glob_taxa %>%
+  mutate(phylum = ifelse(old_phylum %in% keep_phyla_glob, phylum, "Other"))
+
+## manually change the Lobosa and Conosa so they will match the consumption db 
+# create new row
+Amoebozoa_row = mean_glob_taxa_recode %>%
+  filter(phylum %in% c("Conosa", "Lobosa")) %>%
+  summarise(
+    phylum = "Amoebozoa",
+    relative_abund_glob = sum(relative_abund_glob))
+
+## manually sum the "others" so they will match the consumption db 
+# create new row
+Others_row = mean_glob_taxa_recode %>%
+  filter(phylum %in% "Other") %>%
+  summarise(
+    phylum = "Other",
+    relative_abund_glob = sum(relative_abund_glob))
+
+# Bind new row to the original dataframe
+mean_glob_taxa_c = bind_rows(mean_glob_taxa_recode, Amoebozoa_row, Others_row)
+
+# Filter out "other" phyla 
+remove_phyla = c("Apusomonadidae", "Choanoflagellida", "Cryptophyta", "Dinoflagellata", "Discoba", "Haptophyta", "Malawimonadidae", "Mesomycetozoa", "Opisthokonta", "Perkinsea", "Rhodophyta", "Stramenopiles", "Telonemia","Conosa", "Lobosa")
+
+mean_glob_taxa_f = mean_glob_taxa_c %>%
+  filter(!old_phylum %in% remove_phyla)
+
+# now we can pull out the count of phyla from our db
+all_soil_recode = all_soil %>%
+    distinct(genus_sp, reference,.keep_all = TRUE) 
+
+all_soil_recode$phylum = recode(all_soil_recode$phylum,
+                                "Discosea" = "Amoebozoa",
+                                "Tubulinea" = "Amoebozoa",
+                                "Evosea" = "Amoebozoa")
+
+# List of phyla you want to keep
+keep_phyla_cons <- c("Cercozoa", "Ciliophora", "Amoebozoa")
+
+all_soil_recode$old_phylum = all_soil_recode$phylum
+
+# Recode phylum names
+all_soil_recode_f <- all_soil_recode %>%
+  mutate(phylum = ifelse(old_phylum %in% keep_phyla_cons, phylum, "Other"))
+
+phylum_summary = all_soil_recode_f %>%
+  filter(genus != "unknown") %>%
+  group_by(phylum) %>%
+  summarise(count = n(), .groups = "drop") %>%
+  mutate(SUM=sum(count),
+        relative_abund_cons = count/SUM) 
+
+# merge the two together based on phyla
+discrepency_fig <- merge(mean_glob_taxa_f, phylum_summary, by = "phylum")
+
+discrepency_fig_long <- discrepency_fig %>%
+  tidyr::pivot_longer(cols = c(relative_abund_glob, relative_abund_cons),
+                      names_to = "database",
+                      values_to = "percent") %>%
+  mutate(percent = ifelse(database == "relative_abund_cons", percent, -percent))  # Negate one group
+
+discrepency_fig_long$phylum = factor(discrepency_fig_long$phylum, levels=c("Other",
+                                                                               "Amoebozoa",
+                                                                               "Ciliophora",
+                                                                               "Cercozoa"))
+
+ggplot(discrepency_fig_long, aes(x = percent, y = phylum, fill = database)) +
+  geom_col(position = "identity", color = "black") +  # not stacked
+  geom_vline(xintercept = 0, color = "black") +
+  scale_fill_manual(values = c("relative_abund_glob" = "black", "relative_abund_cons" = "white")) +
+  scale_x_continuous(labels = abs) +  # Show positive labels on both sides
+  labs(x = "Percent", y = "Taxa") +
+  theme_minimal() +
+  theme(axis.text.y = element_text(size = 12),
+        legend.position = "top")
+```
+## Finer resolution for Cercozoa 
+```{r finer resolution to show Cercozoa}
+# summarize at the phylum level
+glob_cerc = filter_taxa_from_input(glob_pred_RA, taxa_to_keep = c("o_Cercomonadida", "o_Cryomonadida","o_Euglyphida","o_Glissomonadida","o_Tectofilosida", "o_Vampyrellida"))
+glob_cerc_sum = summarize_taxonomy(glob_cerc, level = 5,
+                                  report_higher_tax = FALSE)
+
+mean_glob_cerc = as.data.frame(rowMeans(glob_cerc_sum)) %>%
+  rename(relative_abund_glob = "rowMeans(glob_cerc_sum)")
+mean_glob_cerc$order = rownames(mean_glob_cerc)
+
+
+mean_glob_cerc$order = recode(mean_glob_cerc$order,
+                                "o_Cercomonadida" = "Cercomonadida",
+                                "o_Cryomonadida" = "Cryomonadida",
+                                "o_Euglyphida" = "Euglyphida",
+                                "o_Glissomonadida" = "Glissomonadida",
+                                "o_Tectofilosida" = "Tectofilosida",
+                                "o_Vampyrellida" = "Vampyrellida")
+
+
+order_summary = all_soil %>%
+  distinct(genus_sp, reference,.keep_all = TRUE) %>%
+  filter(genus != "unknown") %>%
+  group_by(order) %>%
+  summarise(count = n(), .groups = "drop") %>%
+  mutate(SUM=sum(count),
+        relative_abund_cons = count/SUM) 
+
+# merge the two together based on phyla
+discrepency_fig_cerc <- merge(mean_glob_cerc, order_summary, by = "order")
+
+discrepency_fig_cerc_long <- discrepency_fig_cerc %>%
+  tidyr::pivot_longer(cols = c(relative_abund_glob, relative_abund_cons),
+                      names_to = "database",
+                      values_to = "percent") %>%
+  mutate(percent = ifelse(database == "relative_abund_cons", percent, -percent))  # Negate one group
+
+discrepency_fig_cerc_long$order = factor(discrepency_fig_cerc_long$order, levels=c("Tectofilosida",
+                                                                                   "Vampyrellida",
+                                                                           "Euglyphida",
+                                                                           "Cryomonadida",
+                                                                               "Cercomonadida",
+                                                                               "Other",
+                                                                               "Glissomonadida"))
+
+ggplot(discrepency_fig_cerc_long, aes(x = percent, y = order, fill = database)) +
+  geom_col(position = "identity", color = "black") +  # not stacked
+  geom_vline(xintercept = 0, color = "black") +
+  scale_fill_manual(values = c("relative_abund_glob" = "black", "relative_abund_cons" = "white")) +
+  scale_x_continuous(labels = abs) +  # Show positive labels on both sides
+  labs(x = "Percent", y = "Taxa") +
+  theme_minimal() +
+  theme(axis.text.y = element_text(size = 12),
+        legend.position = "top")
+```
+## Finer resolution for Ciliates  
+```{r finer resolution to show Ciliates}
+# summarize at the phylum level
+glob_cil = filter_taxa_from_input(glob_pred_RA, taxa_to_keep = c("o_Heterotrichida", "o_Colpodida","o_Haptoria",
+                                                                  "o_Euplotia", "o_Cyrtolophosidida"))
+glob_cil_sum = summarize_taxonomy(glob_cil, level = 5,
+                                  report_higher_tax = FALSE)
+
+mean_glob_cil = as.data.frame(rowMeans(glob_cil_sum)) %>%
+  rename(relative_abund_glob = "rowMeans(glob_cil_sum)")
+mean_glob_cil$order = rownames(mean_glob_cil)
+
+
+mean_glob_cil$order = recode(mean_glob_cil$order,
+                                "o_Heterotrichida" = "Heterotrichida",
+                                "o_Colpodida" = "Colpodida",
+                                "o_Haptoria" = "Haptorida",
+                                "o_Euplotia" = "Euplotida", 
+                                "o_Cyrtolophosidida" = "Cyrtolophosidida")
+
+
+order_summary = all_soil %>%
+  distinct(genus_sp, reference,.keep_all = TRUE) %>%
+  filter(genus != "unknown") %>%
+  group_by(order) %>%
+  summarise(count = n(), .groups = "drop") %>%
+  mutate(SUM=sum(count),
+        relative_abund_cons = count/SUM) 
+
+# merge the two together based on phyla
+discrepency_fig_cil <- merge(mean_glob_cil, order_summary, by = "order")
+
+discrepency_fig_cil_long <- discrepency_fig_cil %>%
+  tidyr::pivot_longer(cols = c(relative_abund_glob, relative_abund_cons),
+                      names_to = "database",
+                      values_to = "percent") %>%
+  mutate(percent = ifelse(database == "relative_abund_cons", percent, -percent))  # Negate one group
+
+discrepency_fig_cil_long$order = factor(discrepency_fig_cil_long$order, levels=c("Euplotida",
+                                                                           "Heterotrichida",
+                                                                               "Cyrtolophosidida",
+                                                                               "Haptorida",
+                                                                               "Colpodida"))
+
+ggplot(discrepency_fig_cil_long, aes(x = percent, y = order, fill = database)) +
+  geom_col(position = "identity", color = "black") +  # not stacked
+  geom_vline(xintercept = 0, color = "black") +
+  scale_fill_manual(values = c("relative_abund_glob" = "black", "relative_abund_cons" = "white")) +
+  scale_x_continuous(labels = abs) +  # Show positive labels on both sides
+  labs(x = "Percent", y = "Taxa") +
+  theme_minimal() +
+  theme(axis.text.y = element_text(size = 12),
+        legend.position = "top")
+```
+
+## Combine all into one for cohesive figure
+```{r combine discrepency figures into one}
+discrepency_fig_long$group = "all"
+discrepency_fig_long = discrepency_fig_long %>%
+  select(!old_phylum) %>%
+  rename(order = phylum)
+discrepency_fig_cerc_long$group = "cercozoa"
+discrepency_fig_cil_long$group = "ciliates"
+
+discrepency_fig_combined = rbind(discrepency_fig_long, discrepency_fig_cerc_long, discrepency_fig_cil_long)
+
+ggplot(discrepency_fig_combined, aes(x = percent, y = order, fill = database)) +
+  geom_col(position = "identity", color = "black") +  # not stacked
+  geom_vline(xintercept = 0, color = "black") +
+  scale_fill_manual(values = c("relative_abund_glob" = "black", "relative_abund_cons" = "white")) +
+  scale_x_continuous(labels = abs) +  # Show positive labels on both sides
+  labs(x = "Percent", y = "Taxa") +
+  theme_minimal() +
+  theme(axis.text.y = element_text(size = 12),
+        legend.position = "top") +
+  facet_wrap(~group, nrow = 3)
+```
